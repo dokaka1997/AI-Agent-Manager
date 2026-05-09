@@ -1,0 +1,35 @@
+{
+  "id": "2026-05-09T10-29-06-329Z-WQzIor",
+  "projectName": "servers",
+  "title": "hello",
+  "messages": [
+    {
+      "id": "l6eAdKOw",
+      "role": "user",
+      "content": "hello",
+      "createdAt": "2026-05-09T10:29:06.330Z"
+    },
+    {
+      "id": "uQ-5zeoi",
+      "role": "assistant",
+      "content": "Đã tạo plan với 0 task:\n\n\n\nStatus: **ANSWERED**",
+      "runId": "2026-05-09T10-29-06-331Z-b-w4J4",
+      "createdAt": "2026-05-09T10:29:10.938Z"
+    },
+    {
+      "id": "xGSc1OX-",
+      "role": "user",
+      "content": "nói cho tôi vai trò của bạn",
+      "createdAt": "2026-05-09T10:35:31.507Z"
+    },
+    {
+      "id": "p7Yfyf-P",
+      "role": "assistant",
+      "content": "_(No response received from Claude.)_",
+      "runId": "2026-05-09T10-35-31-509Z-cEDtD3",
+      "createdAt": "2026-05-09T10:35:46.481Z"
+    }
+  ],
+  "createdAt": "2026-05-09T10:29:06.329Z",
+  "updatedAt": "2026-05-09T10:35:46.481Z"
+}

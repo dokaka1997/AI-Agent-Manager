@@ -1,0 +1,29 @@
+projects:
+  sample-project:
+    repoPath: /absolute/path/to/your/project
+    mainBranch: main
+    testCommand: npm test
+    buildCommand: npm run build
+    protectedFiles:
+      - .env
+      - .env.*
+      - secrets/**
+      - application-prod.yml
+    agents:
+      codex:
+        command: codex
+      claude:
+        command: claude
+  servers:
+    repoPath: /Volumes/dev_secure/repos/servers
+    mainBranch: main
+    protectedFiles:
+      - .env
+      - .env.*
+      - secrets/**
+      - application-prod.yml
+    agents:
+      codex:
+        command: codex
+      claude:
+        command: claude
