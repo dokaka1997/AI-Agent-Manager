@@ -2,6 +2,12 @@ import { execa } from "execa";
 
 export type AgentName = "claude" | "codex";
 
+export type AgentOutputEvent = {
+  agent: AgentName;
+  stream: "stdout" | "stderr";
+  chunk: string;
+};
+
 function buildClaudeArgs(): string[] {
   const args: string[] = [
     "--print",
@@ -23,8 +29,9 @@ export async function runAgent(options: {
   cwd: string;
   timeoutMs?: number;
   signal?: AbortSignal;
+  onOutput?: (event: AgentOutputEvent) => void;
 }): Promise<string> {
-  const { agent, prompt, cwd, timeoutMs = 1000 * 60 * 60, signal } = options;
+  const { agent, prompt, cwd, timeoutMs = 1000 * 60 * 60, signal, onOutput } = options;
   const args = agent === "codex"
     ? ["--ask-for-approval", "never", "exec", "--sandbox", "danger-full-access", "--skip-git-repo-check", "-"]
     : buildClaudeArgs();
@@ -40,6 +47,14 @@ export async function runAgent(options: {
       TERM: "xterm-256color"
     },
     reject: false
+  });
+
+  child.stdout?.on("data", (chunk: Buffer | string) => {
+    onOutput?.({ agent, stream: "stdout", chunk: chunk.toString() });
+  });
+
+  child.stderr?.on("data", (chunk: Buffer | string) => {
+    onOutput?.({ agent, stream: "stderr", chunk: chunk.toString() });
   });
 
   const result = await child;
