@@ -130,17 +130,78 @@ option {
 }
 
 .log-box {
+  position: relative;
   max-height: 26rem;
   overflow: auto;
   white-space: pre-wrap;
-  border-radius: 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(2, 6, 23, 0.82);
+  border-radius: 1rem;
+  border: 1px solid rgba(128, 131, 255, 0.18);
+  background:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.94)),
+    radial-gradient(circle at top left, rgba(128, 131, 255, 0.16), transparent 22rem),
+    radial-gradient(circle at bottom right, rgba(238, 152, 0, 0.1), transparent 18rem);
   color: #cbd5e1;
-  padding: 1rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  padding: 3.25rem 1rem 1rem;
+  font-family: var(--font-mono-data);
   font-size: 0.78rem;
   line-height: 1.55;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 24px 70px rgba(0, 0, 0, 0.35);
+}
+
+.log-box::before {
+  content: "Live Agent Terminal";
+  position: sticky;
+  top: -3.25rem;
+  z-index: 2;
+  display: block;
+  margin: -3.25rem -1rem 1rem;
+  padding: 0.75rem 1rem 0.75rem 4.1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(2, 6, 23, 0.86);
+  backdrop-filter: blur(10px);
+  color: #e4e1ed;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.log-box::after {
+  content: "";
+  position: sticky;
+  top: -2.35rem;
+  z-index: 3;
+  display: block;
+  width: 2.35rem;
+  height: 0.65rem;
+  margin-top: -2.35rem;
+  margin-left: 0.25rem;
+  margin-bottom: 1.7rem;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 0.35rem 0.325rem, #ff5f56 0.2rem, transparent 0.22rem),
+    radial-gradient(circle at 1.15rem 0.325rem, #ffbd2e 0.2rem, transparent 0.22rem),
+    radial-gradient(circle at 1.95rem 0.325rem, #27c93f 0.2rem, transparent 0.22rem);
+  pointer-events: none;
+}
+
+.log-box:empty::before {
+  content: "Live Agent Terminal — waiting for Claude/Codex output";
+}
+
+.log-box::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.log-box::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.log-box::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(128, 131, 255, 0.65), rgba(238, 152, 0, 0.55));
 }
 
 .custom-scrollbar::-webkit-scrollbar {
@@ -164,6 +225,7 @@ option {
 @media (max-width: 768px) {
   .log-box {
     max-height: 18rem;
+    padding-top: 3rem;
   }
 }
 
@@ -229,3 +291,114 @@ option {
 .chat-markdown a { color: #818cf8; text-decoration: underline; }
 .chat-markdown hr { border: none; border-top: 1px solid rgba(148, 163, 184, 0.18); margin: 1em 0; }
 .chat-markdown strong { color: #f1f5f9; font-weight: 600; }
+
+/* Realtime agent stream polish */
+.agent-stream-shell {
+  border-radius: 1rem;
+  border: 1px solid rgba(128, 131, 255, 0.18);
+  background: rgba(2, 6, 23, 0.78);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.agent-stream-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(90deg, rgba(128, 131, 255, 0.16), rgba(238, 152, 0, 0.12));
+  padding: 0.85rem 1rem;
+}
+
+.agent-stream-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #f8fafc;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.agent-stream-pulse {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+  background: #27c93f;
+  box-shadow: 0 0 0 0 rgba(39, 201, 63, 0.72);
+  animation: agent-pulse 1.65s infinite;
+}
+
+.agent-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.agent-badge-codex {
+  border: 1px solid rgba(128, 131, 255, 0.34);
+  background: rgba(128, 131, 255, 0.14);
+  color: #c0c1ff;
+}
+
+.agent-badge-claude {
+  border: 1px solid rgba(238, 152, 0, 0.34);
+  background: rgba(238, 152, 0, 0.14);
+  color: #ffcf8a;
+}
+
+.agent-badge-test {
+  border: 1px solid rgba(6, 182, 212, 0.34);
+  background: rgba(6, 182, 212, 0.12);
+  color: #67e8f9;
+}
+
+.activity-timeline {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.activity-timeline::before {
+  content: "";
+  position: absolute;
+  left: 0.7rem;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(128, 131, 255, 0.6), rgba(238, 152, 0, 0.45), rgba(6, 182, 212, 0.35));
+}
+
+.activity-item {
+  position: relative;
+  padding-left: 2.15rem;
+  color: #cbd5e1;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.activity-item::before {
+  content: "";
+  position: absolute;
+  left: 0.42rem;
+  top: 0.25rem;
+  width: 0.58rem;
+  height: 0.58rem;
+  border-radius: 999px;
+  background: #8083ff;
+  box-shadow: 0 0 0 4px rgba(128, 131, 255, 0.16);
+}
+
+@keyframes agent-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(39, 201, 63, 0.72); }
+  70% { box-shadow: 0 0 0 0.5rem rgba(39, 201, 63, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(39, 201, 63, 0); }
+}
